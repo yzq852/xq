@@ -1,0 +1,37 @@
+// 射击
+document.addEventListener('mousedown', ()=>{
+  if(!controls.isLocked) return;
+  raycaster.setFromCamera(new THREE.Vector2(0,0), camera);
+  const hit = raycaster.intersectObjects([target, building]);
+  if(hit.length>0){
+    hit[0].object.material.color.set(0x00ff00);
+  }
+});
+
+// 移动循环
+function animate(){
+  requestAnimationFrame(animate);
+  const forward = new THREE.Vector3();
+  const right = new THREE.Vector3();
+  camera.getWorldDirection(forward);
+  forward.y = 0; forward.normalize();
+  right.crossVectors(forward, camera.up);
+
+  if(keys['KeyW']) camera.position.addScaledVector(forward, speed);
+  if(keys['KeyS']) camera.position.addScaledVector(forward, -speed);
+  if(keys['KeyA']) camera.position.addScaledVector(right, -speed);
+  if(keys['KeyD']) camera.position.addScaledVector(right, speed);
+
+  renderer.render(scene, camera);
+}
+animate();
+
+// 窗口自适应
+window.addEventListener('resize',()=>{
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+</script>
+</body>
+</html>
